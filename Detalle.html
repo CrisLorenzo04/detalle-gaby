@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Para Gaby 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,400;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html { height:100%; }
+  body {
+    font-family:'Playfair Display', Georgia, serif;
+    background: radial-gradient(ellipse at 50% 40%, #2a1a3a 0%, #1a0f2a 35%, #0f0818 70%, #050309 100%);
+    color:#f0e6ff;
+    min-height:100vh;
+    display:flex; flex-direction:column; align-items:center;
+    padding:20px 16px 120px;
+    position:relative;
+    overflow-x:hidden;
+    overflow-y:auto;
+  }
+
+  .stars { position:fixed; inset:0; z-index:0; pointer-events:none; }
+  .star {
+    position:absolute; width:2px; height:2px; background:#c77dff; border-radius:50%;
+    box-shadow:0 0 4px 1px rgba(199,125,255,.8);
+    animation:twinkle 3s ease-in-out infinite;
+  }
+  @keyframes twinkle {0%,100%{opacity:.2;transform:scale(1)}50%{opacity:1;transform:scale(1.4)}}
+
+  .firefly {
+    position:fixed; width:6px; height:6px; border-radius:50%;
+    background:radial-gradient(circle,#fff,#c77dff);
+    box-shadow:0 0 10px 3px rgba(199,125,255,.6),0 0 20px 6px rgba(157,78,221,.3);
+    z-index:2; pointer-events:none;
+    animation:floatFly 8s ease-in-out infinite;
+  }
+  @keyframes floatFly {
+    0%,100%{transform:translate(0,0);opacity:.3}
+    25%{transform:translate(30px,-40px);opacity:1}
+    50%{transform:translate(-20px,-80px);opacity:.6}
+    75%{transform:translate(40px,-30px);opacity:.9}
+  }
+
+  .hero { text-align:center; z-index:5; margin-top:10px; position:relative; }
+  .hero .small {
+    font-family:'Dancing Script',cursive; font-size:24px; color:#e8d5f5;
+    opacity:0; animation:fadeDown 1.2s ease .3s forwards;
+    text-shadow:0 0 10px rgba(199,125,255,.5);
+  }
+  .hero h1 {
+    font-family:'Dancing Script',cursive; font-weight:700;
+    font-size:clamp(38px,10vw,58px); line-height:1.05;
+    background:linear-gradient(90deg,#e8d5f5,#f0e6ff,#e8d5f5);
+    background-size:200% auto;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation:fadeDown 1.2s ease .6s forwards, shine 4s linear infinite;
+    opacity:0;
+    filter:drop-shadow(0 0 8px rgba(199,125,255,.4));
+  }
+  @keyframes shine {to{background-position:200% center}}
+  @keyframes fadeDown {from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+
+  .garden {
+    position:relative; width:100%; max-width:460px; height:340px; margin:10px auto 0; z-index:5;
+  }
+  .flower {
+    position:absolute; bottom:0; transform-origin:bottom center;
+    transform:scale(0); opacity:0;
+    animation:bloom 1.3s cubic-bezier(.34,1.56,.64,1) forwards, sway 5s ease-in-out infinite;
+  }
+  @keyframes bloom {0%{transform:scale(0) translateY(30px);opacity:0}60%{opacity:1}100%{transform:scale(1) translateY(0);opacity:1}}
+  @keyframes sway {0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+  .flower .bloom-head { transform-origin:center; animation:open 1.6s ease forwards; }
+  @keyframes open {0%{transform:scale(.1)}70%{transform:scale(1.1)}100%{transform:scale(1)}}
+
+  .glow {
+    position:absolute; bottom:60px; width:100px; height:100px; border-radius:50%;
+    background:radial-gradient(circle,rgba(199,125,255,.35),transparent 70%);
+    filter:blur(15px); z-index:1; pointer-events:none;
+    animation:pulseGlow 3s ease-in-out infinite;
+  }
+  @keyframes pulseGlow {0%,100%{opacity:.5;transform:scale(1)}50%{opacity:.9;transform:scale(1.2)}}
+
+  .bottom-text {
+    position:relative; z-index:5; text-align:center; margin-top:10px;
+    font-family:'Cinzel',serif; font-weight:600;
+    font-size:clamp(14px,3.5vw,20px);
+    letter-spacing:3px;
+    color:#e8d5f5;
+    text-shadow:0 0 10px rgba(199,125,255,.6),0 0 20px rgba(157,78,221,.3);
+    opacity:0; animation:fadeUp 1.2s ease 1.5s forwards;
+    padding:0 10px;
+  }
+  @keyframes fadeUp {to{opacity:1;transform:translateY(0)}}
+
+  .btn {
+    display:inline-block; margin-top:28px; padding:16px 38px; border:none; cursor:pointer;
+    font-family:'Dancing Script',cursive; font-size:26px; color:#1a0f2a;
+    background:linear-gradient(135deg,#c77dff,#9d4edd);
+    border-radius:50px; box-shadow:0 0 20px rgba(199,125,255,.5),0 10px 30px rgba(157,78,221,.3);
+    animation:pulse 2s ease-in-out infinite; transition:transform .2s;
+    position:relative; z-index:5;
+  }
+  .btn:active { transform:scale(.92); }
+  @keyframes pulse {0%,100%{transform:scale(1);box-shadow:0 0 20px rgba(199,125,255,.5)}50%{transform:scale(1.05);box-shadow:0 0 30px rgba(199,125,255,.7)}}
+
+  .final {
+    display:none; max-width:420px; width:100%; margin-top:24px; text-align:center; z-index:5;
+    background:rgba(255,255,255,.06); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    border:1px solid rgba(199,125,255,.25);
+    border-radius:26px; padding:30px 26px;
+    box-shadow:0 0 40px rgba(157,78,221,.15);
+    animation:fadeUp .9s ease forwards;
+  }
+  .final.show { display:block; }
+  .final p { font-size:17px; line-height:1.85; margin:14px 0; color:#e8d5f5; text-align: justify; }
+  .final p em { color:#f0e6ff; font-style:italic; text-shadow:0 0 8px rgba(199,125,255,.4); }
+  .final .sign { font-family:'Dancing Script',cursive; font-size:32px; color:#e8d5f5; margin-top:18px; text-shadow:0 0 10px rgba(199,125,255,.5); }
+  .final .big {
+    font-family:'Dancing Script',cursive; font-size:clamp(34px,9vw,52px);
+    background:linear-gradient(90deg,#e8d5f5,#f0e6ff);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 0 8px rgba(199,125,255,.4));
+    margin-bottom: 10px;
+  }
+  .final .mini { font-size:17px; color:#d8b4e2; margin-top:10px; line-height:1.7; }
+
+  .burst { position:fixed; inset:0; pointer-events:none; z-index:6; }
+  .burst span {
+    position:absolute; top:50%; left:50%; font-size:26px; opacity:0;
+    animation:burst 1.4s ease-out forwards;
+  }
+  @keyframes burst {
+    0%{transform:translate(0,0) scale(.4);opacity:1}
+    100%{transform:translate(var(--x),var(--y)) scale(1.2);opacity:0}
+  }
+
+  .grass {
+    position:absolute; bottom:0; left:0; width:100%; height:70px; z-index:1; pointer-events:none;
+  }
+
+  /* Indicador de scroll */
+  .scroll-hint {
+    position:fixed; bottom:20px; left:50%; transform:translateX(-50%);
+    color:#c77dff; font-size:14px; opacity:0; z-index:10;
+    animation:fadeInHint 1s ease 2s forwards, bounceHint 2s ease-in-out infinite 3s;
+    pointer-events:none; text-align:center;
+    text-shadow:0 0 10px rgba(199,125,255,.6);
+  }
+  @keyframes fadeInHint {to{opacity:.8}}
+  @keyframes bounceHint {0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-8px)}}
+  .scroll-hint.hidden { opacity:0 !important; animation:none; transition:opacity .5s; }
+</style>
+</head>
+<body>
+
+  <div class="stars" id="stars"></div>
+
+  <header class="hero">
+    <div class="small">Un pequeño detalle...</div>
+    <h1>Para ti 🌸</h1>
+  </header>
+
+  <div class="garden" id="garden">
+    <div class="grass" id="grass"></div>
+  </div>
+
+  <div class="bottom-text">
+    FLORES PARA ILUMINAR TU DÍA CON ALEGRÍA ✨
+  </div>
+
+  <button class="btn" onclick="sorpresa()">¿Te cuento un secreto? 💜</button>
+
+  <div class="final" id="final">
+    <div class="big">Gaby... 💕</div>
+    <p>Como las <em>petunias</em> que florecen con paciencia y las <em>rosas</em> que dicen lo que las palabras no alcanzan…</p>
+    <p>No sé cuándo estés viendo esto en realidad, y quizás ya no nos vimos, tuvimos la oportunidad de vernos. Quiero decirte tantas cosas, pero en realidad he estado trabajando en esto desde hace días. Realmente tengo que decir que en este tiempo conociéndote has estado convirtiéndote en una persona especial, y espero que con la ayuda de Dios continúe de esta manera. Literalmente, hablando contigo he estado trabajando en esto, incluso en momentos que jurarías que estoy concentrado en otras cosas, en realidad estaba concentrado en hacer esto. Quizás te llegue a gustar, quizás no; sin embargo, quería hacer esto como un detalle para ti. Bueno, hoy me dijiste que querías tener una relación conmigo, ya que es viernes y estamos en llamada. Quizás no hayas notado, pero tengo un buen rato haciendo cambios en algunas cosas para que te puedan gustar. De todas formas, mañana te veré y espero que las cosas se den bien.</p>
+    <p>Eres de esas personas que alegran el día sin intentarlo, sinceramente sabes sacarme una sonrisa y valorar tu compañía. ✨</p>
+    <div class="mini">Solo quería que lo supieras. Gracias por existir y por hacer mis días más coloridos. 🌸</div>
+    <div class="sign">— Cris</div>
+  </div>
+
+  <div class="burst" id="burst"></div>
+
+  <div class="scroll-hint" id="scrollHint">↓ Desliza hacia abajo ↓</div>
+
+<script>
+  const starsEl = document.getElementById('stars');
+  for(let i=0;i<80;i++){
+    const s=document.createElement('div');
+    s.className='star';
+    s.style.left=Math.random()*100+'%';
+    s.style.top=Math.random()*100+'%';
+    s.style.animationDelay=(Math.random()*3)+'s';
+    s.style.width=s.style.height=(1+Math.random()*2)+'px';
+    starsEl.appendChild(s);
+  }
+
+  for(let i=0;i<18;i++){
+    const f=document.createElement('div');
+    f.className='firefly';
+    f.style.left=Math.random()*100+'vw';
+    f.style.top=(30+Math.random()*60)+'vh';
+    f.style.animationDelay=(Math.random()*8)+'s';
+    f.style.animationDuration=(6+Math.random()*6)+'s';
+    document.body.appendChild(f);
+  }
+
+  function rosaMorada(size){
+    const h = size*2;
+    return `<svg width="${size}" height="${h}" viewBox="0 0 100 ${h}">
+      <defs>
+        <linearGradient id="stemR" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#6a994e"/>
+          <stop offset="100%" stop-color="#2d5016"/>
+        </linearGradient>
+        <radialGradient id="petalR1" cx="50%" cy="40%">
+          <stop offset="0%" stop-color="#f0e6ff"/>
+          <stop offset="40%" stop-color="#c77dff"/>
+          <stop offset="100%" stop-color="#7b2cbf"/>
+        </radialGradient>
+        <radialGradient id="petalR2" cx="50%" cy="40%">
+          <stop offset="0%" stop-color="#e0aaff"/>
+          <stop offset="50%" stop-color="#9d4edd"/>
+          <stop offset="100%" stop-color="#5a189a"/>
+        </radialGradient>
+        <radialGradient id="petalR3" cx="50%" cy="40%">
+          <stop offset="0%" stop-color="#c77dff"/>
+          <stop offset="60%" stop-color="#7b2cbf"/>
+          <stop offset="100%" stop-color="#3c096c"/>
+        </radialGradient>
+      </defs>
+      <path d="M50 ${h*0.3} Q47 ${h*0.6} 50 ${h-10}" stroke="url(#stemR)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M49 ${h*0.5} L44 ${h*0.48} L49 ${h*0.52} Z" fill="#2d5016"/>
+      <path d="M51 ${h*0.65} L56 ${h*0.63} L51 ${h*0.67} Z" fill="#2d5016"/>
+      <path d="M50 ${h*0.45} Q30 ${h*0.4} 22 ${h*0.5} Q35 ${h*0.55} 50 ${h*0.5}" fill="#4a7c2e"/>
+      <path d="M50 ${h*0.6} Q70 ${h*0.55} 78 ${h*0.65} Q65 ${h*0.7} 50 ${h*0.65}" fill="#3d6b24"/>
+      <path d="M50 ${h*0.75} Q32 ${h*0.72} 26 ${h*0.8} Q38 ${h*0.82} 50 ${h*0.8}" fill="#4a7c2e"/>
+      <g class="bloom-head" style="filter:drop-shadow(0 0 15px rgba(199,125,255,.8));">
+        <path d="M50 ${h*0.18} Q30 ${h*0.15} 28 ${h*0.28} Q32 ${h*0.35} 50 ${h*0.32} Q68 ${h*0.35} 72 ${h*0.28} Q70 ${h*0.15} 50 ${h*0.18}" fill="url(#petalR1)"/>
+        <path d="M50 ${h*0.22} Q25 ${h*0.25} 26 ${h*0.35} Q35 ${h*0.4} 50 ${h*0.38} Q65 ${h*0.4} 74 ${h*0.35} Q75 ${h*0.25} 50 ${h*0.22}" fill="url(#petalR2)"/>
+        <path d="M50 ${h*0.25} Q32 ${h*0.28} 32 ${h*0.38} Q40 ${h*0.42} 50 ${h*0.4} Q60 ${h*0.42} 68 ${h*0.38} Q68 ${h*0.28} 50 ${h*0.25}" fill="url(#petalR3)"/>
+        <path d="M50 ${h*0.28} Q40 ${h*0.3} 42 ${h*0.36} Q46 ${h*0.38} 50 ${h*0.37} Q54 ${h*0.38} 58 ${h*0.36} Q60 ${h*0.3} 50 ${h*0.28}" fill="url(#petalR1)"/>
+        <ellipse cx="50" cy="${h*0.32}" rx="6" ry="5" fill="#e0aaff"/>
+        <circle cx="50" cy="${h*0.32}" r="2.5" fill="#fff"/>
+      </g>
+    </svg>`;
+  }
+
+  function petuniaMorada(size){
+    const h = size*1.7;
+    return `<svg width="${size}" height="${h}" viewBox="0 0 100 ${h}">
+      <defs>
+        <linearGradient id="stemP" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#6a994e"/>
+          <stop offset="100%" stop-color="#2d5016"/>
+        </linearGradient>
+        <radialGradient id="petalP" cx="50%" cy="50%">
+          <stop offset="0%" stop-color="#f0e6ff"/>
+          <stop offset="40%" stop-color="#c77dff"/>
+          <stop offset="100%" stop-color="#7b2cbf"/>
+        </radialGradient>
+        <radialGradient id="centerP" cx="50%" cy="50%">
+          <stop offset="0%" stop-color="#fff"/>
+          <stop offset="100%" stop-color="#e0aaff"/>
+        </radialGradient>
+      </defs>
+      <path d="M50 ${h*0.4} Q48 ${h*0.7} 50 ${h-8}" stroke="url(#stemP)" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M50 ${h*0.55} Q35 ${h*0.5} 28 ${h*0.6} Q40 ${h*0.65} 50 ${h*0.6}" fill="#4a7c2e"/>
+      <path d="M50 ${h*0.7} Q65 ${h*0.65} 72 ${h*0.75} Q60 ${h*0.8} 50 ${h*0.75}" fill="#3d6b24"/>
+      <g class="bloom-head" style="filter:drop-shadow(0 0 18px rgba(199,125,255,.9));">
+        <ellipse cx="50" cy="${h*0.28}" rx="16" ry="20" fill="url(#petalP)" transform="rotate(0 50 ${h*0.28})"/>
+        <ellipse cx="50" cy="${h*0.28}" rx="16" ry="20" fill="url(#petalP)" transform="rotate(72 50 ${h*0.28})"/>
+        <ellipse cx="50" cy="${h*0.28}" rx="16" ry="20" fill="url(#petalP)" transform="rotate(144 50 ${h*0.28})"/>
+        <ellipse cx="50" cy="${h*0.28}" rx="16" ry="20" fill="url(#petalP)" transform="rotate(216 50 ${h*0.28})"/>
+        <ellipse cx="50" cy="${h*0.28}" rx="16" ry="20" fill="url(#petalP)" transform="rotate(288 50 ${h*0.28})"/>
+        <path d="M50 ${h*0.28} L38 ${h*0.15}" stroke="#5a189a" stroke-width="1.5" opacity=".6"/>
+        <path d="M50 ${h*0.28} L62 ${h*0.15}" stroke="#5a189a" stroke-width="1.5" opacity=".6"/>
+        <path d="M50 ${h*0.28} L30 ${h*0.3}" stroke="#5a189a" stroke-width="1.5" opacity=".6"/>
+        <path d="M50 ${h*0.28} L70 ${h*0.3}" stroke="#5a189a" stroke-width="1.5" opacity=".6"/>
+        <path d="M50 ${h*0.28} L42 ${h*0.42}" stroke="#5a189a" stroke-width="1.5" opacity=".6"/>
+        <circle cx="50" cy="${h*0.28}" r="7" fill="url(#centerP)"/>
+        <circle cx="50" cy="${h*0.28}" r="3" fill="#fff"/>
+      </g>
+    </svg>`;
+  }
+
+  function crearHierba(){
+    const grass = document.getElementById('grass');
+    let svg = `<svg width="100%" height="100%" viewBox="0 0 460 70" preserveAspectRatio="none">`;
+    for(let i=0;i<50;i++){
+      const x = (i/50)*460 + Math.random()*8;
+      const h = 25+Math.random()*40;
+      const curve = (Math.random()-.5)*15;
+      svg += `<path d="M${x} 70 Q${x+curve} ${70-h} ${x+curve*1.2} ${70-h-3}" stroke="#2d5016" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+      svg += `<path d="M${x+2} 70 Q${x+2+curve} ${70-h+3} ${x+2+curve*1.1} ${70-h}" stroke="#4a7c2e" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
+    }
+    svg += `</svg>`;
+    grass.innerHTML = svg;
+  }
+  crearHierba();
+
+  const garden = document.getElementById('garden');
+  const flores = [
+    {type:'rosa', l:4,  s:75,  d:0},
+    {type:'rosa', l:14, s:85,  d:.15},
+    {type:'pet',  l:26, s:70,  d:.3},
+    {type:'pet',  l:38, s:82,  d:.45},
+    {type:'pet',  l:50, s:90,  d:.6},
+    {type:'pet',  l:62, s:82,  d:.75},
+    {type:'pet',  l:74, s:70,  d:.9},
+    {type:'rosa', l:86, s:85,  d:1.05},
+    {type:'rosa', l:96, s:75,  d:1.2},
+  ];
+  flores.forEach(f=>{
+    const div=document.createElement('div');
+    div.className='flower';
+    div.style.left=f.l+'%';
+    div.style.animationDelay=f.d+'s, '+(f.d+1.5)+'s';
+    div.innerHTML = f.type==='rosa' ? rosaMorada(f.s) : petuniaMorada(f.s);
+    garden.appendChild(div);
+
+    const glow=document.createElement('div');
+    glow.className='glow';
+    glow.style.left=(f.l-3)+'%';
+    glow.style.animationDelay=(f.d+.5)+'s';
+    garden.appendChild(glow);
+  });
+
+  function sorpresa(){
+    document.getElementById('final').classList.add('show');
+    const burst=document.getElementById('burst');
+    const emojis=['💜','✨','🌟','💕','🦋','🌸'];
+    for(let i=0;i<24;i++){
+      const sp=document.createElement('span');
+      sp.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+      const ang=(i/24)*Math.PI*2, dist=120+Math.random()*160;
+      sp.style.setProperty('--x',Math.cos(ang)*dist+'px');
+      sp.style.setProperty('--y',Math.sin(ang)*dist+'px');
+      sp.style.animationDelay=(Math.random()*.3)+'s';
+      burst.appendChild(sp);
+      setTimeout(()=>sp.remove(),1600);
+    }
+    // Scroll suave hacia el mensaje
+    setTimeout(()=>{
+      document.getElementById('final').scrollIntoView({behavior:'smooth', block:'start'});
+    }, 300);
+  }
+
+  // Ocultar indicador de scroll al hacer scroll
+  const scrollHint = document.getElementById('scrollHint');
+  window.addEventListener('scroll', ()=>{
+    if(window.scrollY > 50) scrollHint.classList.add('hidden');
+  });
+</script>
+</body>
+</html>
