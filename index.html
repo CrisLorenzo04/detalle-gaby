@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Para Gaby 🌸</title>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,400;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital@0;1&family=Cinzel:wght@600&display=swap" rel="stylesheet">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html { height:100%; }
@@ -114,7 +114,7 @@
     animation:fadeUp .9s ease forwards;
   }
   .final.show { display:block; }
-  .final p { font-size:17px; line-height:1.85; margin:14px 0; color:#e8d5f5; text-align: justify; }
+  .final p { font-size:17px; line-height:1.85; margin:14px 0; color:#e8d5f5; text-align:justify; }
   .final p em { color:#f0e6ff; font-style:italic; text-shadow:0 0 8px rgba(199,125,255,.4); }
   .final .sign { font-family:'Dancing Script',cursive; font-size:32px; color:#e8d5f5; margin-top:18px; text-shadow:0 0 10px rgba(199,125,255,.5); }
   .final .big {
@@ -122,7 +122,7 @@
     background:linear-gradient(90deg,#e8d5f5,#f0e6ff);
     -webkit-background-clip:text; background-clip:text; color:transparent;
     filter:drop-shadow(0 0 8px rgba(199,125,255,.4));
-    margin-bottom: 10px;
+    margin-bottom:10px;
   }
   .final .mini { font-size:17px; color:#d8b4e2; margin-top:10px; line-height:1.7; }
 
@@ -136,11 +136,8 @@
     100%{transform:translate(var(--x),var(--y)) scale(1.2);opacity:0}
   }
 
-  .grass {
-    position:absolute; bottom:0; left:0; width:100%; height:70px; z-index:1; pointer-events:none;
-  }
+  .grass { position:absolute; bottom:0; left:0; width:100%; height:70px; z-index:1; pointer-events:none; }
 
-  /* Indicador de scroll */
   .scroll-hint {
     position:fixed; bottom:20px; left:50%; transform:translateX(-50%);
     color:#c77dff; font-size:14px; opacity:0; z-index:10;
@@ -174,7 +171,7 @@
 
   <div class="final" id="final">
     <div class="big">Gaby... 💕</div>
-    <p>Como las <em>petunias</em> que florecen con paciencia y las <em>rosas</em> que dicen lo que las palabras no alcanzan…</p>
+    <p>Como los <em>lirios</em> que florecen con elegancia y las <em>rosas</em> que dicen lo que las palabras no alcanzan…</p>
     <p>No sé cuándo estés viendo esto en realidad, y quizás ya no nos vimos, tuvimos la oportunidad de vernos. Quiero decirte tantas cosas, pero en realidad he estado trabajando en esto desde hace días. Realmente tengo que decir que en este tiempo conociéndote has estado convirtiéndote en una persona especial, y espero que con la ayuda de Dios continúe de esta manera. Literalmente, hablando contigo he estado trabajando en esto, incluso en momentos que jurarías que estoy concentrado en otras cosas, en realidad estaba concentrado en hacer esto. Quizás te llegue a gustar, quizás no; sin embargo, quería hacer esto como un detalle para ti. Bueno, hoy me dijiste que querías tener una relación conmigo, ya que es viernes y estamos en llamada. Quizás no hayas notado, pero tengo un buen rato haciendo cambios en algunas cosas para que te puedan gustar. De todas formas, mañana te veré y espero que las cosas se den bien.</p>
     <p>Eres de esas personas que alegran el día sin intentarlo, sinceramente sabes sacarme una sonrisa y valorar tu compañía. ✨</p>
     <div class="mini">Solo quería que lo supieras. Gracias por existir y por hacer mis días más coloridos. 🌸</div>
@@ -182,7 +179,6 @@
   </div>
 
   <div class="burst" id="burst"></div>
-
   <div class="scroll-hint" id="scrollHint">↓ Desliza hacia abajo ↓</div>
 
 <script>
@@ -207,81 +203,111 @@
     document.body.appendChild(f);
   }
 
+  /* ===== ROSA MORADA ===== */
   function rosaMorada(size){
     const h = size*2;
     return `<svg width="${size}" height="${h}" viewBox="0 0 100 ${h}">
       <defs>
-        <linearGradient id="stemR" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id="stemR${size}" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#6a994e"/>
           <stop offset="100%" stop-color="#2d5016"/>
         </linearGradient>
-        <radialGradient id="petalR1" cx="50%" cy="40%">
+        <radialGradient id="petalR1${size}">
           <stop offset="0%" stop-color="#f0e6ff"/>
           <stop offset="40%" stop-color="#c77dff"/>
           <stop offset="100%" stop-color="#7b2cbf"/>
         </radialGradient>
-        <radialGradient id="petalR2" cx="50%" cy="40%">
+        <radialGradient id="petalR2${size}">
           <stop offset="0%" stop-color="#e0aaff"/>
           <stop offset="50%" stop-color="#9d4edd"/>
           <stop offset="100%" stop-color="#5a189a"/>
         </radialGradient>
-        <radialGradient id="petalR3" cx="50%" cy="40%">
-          <stop offset="0%" stop-color="#c77dff"/>
-          <stop offset="60%" stop-color="#7b2cbf"/>
-          <stop offset="100%" stop-color="#3c096c"/>
-        </radialGradient>
       </defs>
-      <path d="M50 ${h*0.3} Q47 ${h*0.6} 50 ${h-10}" stroke="url(#stemR)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M50 ${h*0.3} Q47 ${h*0.6} 50 ${h-10}" stroke="url(#stemR${size})" stroke-width="3.5" fill="none" stroke-linecap="round"/>
       <path d="M49 ${h*0.5} L44 ${h*0.48} L49 ${h*0.52} Z" fill="#2d5016"/>
       <path d="M51 ${h*0.65} L56 ${h*0.63} L51 ${h*0.67} Z" fill="#2d5016"/>
       <path d="M50 ${h*0.45} Q30 ${h*0.4} 22 ${h*0.5} Q35 ${h*0.55} 50 ${h*0.5}" fill="#4a7c2e"/>
       <path d="M50 ${h*0.6} Q70 ${h*0.55} 78 ${h*0.65} Q65 ${h*0.7} 50 ${h*0.65}" fill="#3d6b24"/>
       <path d="M50 ${h*0.75} Q32 ${h*0.72} 26 ${h*0.8} Q38 ${h*0.82} 50 ${h*0.8}" fill="#4a7c2e"/>
       <g class="bloom-head" style="filter:drop-shadow(0 0 15px rgba(199,125,255,.8));">
-        <path d="M50 ${h*0.18} Q30 ${h*0.15} 28 ${h*0.28} Q32 ${h*0.35} 50 ${h*0.32} Q68 ${h*0.35} 72 ${h*0.28} Q70 ${h*0.15} 50 ${h*0.18}" fill="url(#petalR1)"/>
-        <path d="M50 ${h*0.22} Q25 ${h*0.25} 26 ${h*0.35} Q35 ${h*0.4} 50 ${h*0.38} Q65 ${h*0.4} 74 ${h*0.35} Q75 ${h*0.25} 50 ${h*0.22}" fill="url(#petalR2)"/>
-        <path d="M50 ${h*0.25} Q32 ${h*0.28} 32 ${h*0.38} Q40 ${h*0.42} 50 ${h*0.4} Q60 ${h*0.42} 68 ${h*0.38} Q68 ${h*0.28} 50 ${h*0.25}" fill="url(#petalR3)"/>
-        <path d="M50 ${h*0.28} Q40 ${h*0.3} 42 ${h*0.36} Q46 ${h*0.38} 50 ${h*0.37} Q54 ${h*0.38} 58 ${h*0.36} Q60 ${h*0.3} 50 ${h*0.28}" fill="url(#petalR1)"/>
+        <path d="M50 ${h*0.18} Q30 ${h*0.15} 28 ${h*0.28} Q32 ${h*0.35} 50 ${h*0.32} Q68 ${h*0.35} 72 ${h*0.28} Q70 ${h*0.15} 50 ${h*0.18}" fill="url(#petalR1${size})"/>
+        <path d="M50 ${h*0.22} Q25 ${h*0.25} 26 ${h*0.35} Q35 ${h*0.4} 50 ${h*0.38} Q65 ${h*0.4} 74 ${h*0.35} Q75 ${h*0.25} 50 ${h*0.22}" fill="url(#petalR2${size})"/>
+        <path d="M50 ${h*0.25} Q32 ${h*0.28} 32 ${h*0.38} Q40 ${h*0.42} 50 ${h*0.4} Q60 ${h*0.42} 68 ${h*0.38} Q68 ${h*0.28} 50 ${h*0.25}" fill="url(#petalR1${size})"/>
         <ellipse cx="50" cy="${h*0.32}" rx="6" ry="5" fill="#e0aaff"/>
         <circle cx="50" cy="${h*0.32}" r="2.5" fill="#fff"/>
       </g>
     </svg>`;
   }
 
-  function petuniaMorada(size){
-    const h = size*1.7;
+  /* ===== LIRIO MORADO (pétalos alargados y recurvados + estambres) ===== */
+  function lirioMorado(size){
+    const h = size*2.1;
+    const cy = h*0.26; // centro de la flor
     return `<svg width="${size}" height="${h}" viewBox="0 0 100 ${h}">
       <defs>
-        <linearGradient id="stemP" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id="stemL${size}" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#6a994e"/>
           <stop offset="100%" stop-color="#2d5016"/>
         </linearGradient>
-        <radialGradient id="petalP" cx="50%" cy="50%">
-          <stop offset="0%" stop-color="#f0e6ff"/>
-          <stop offset="40%" stop-color="#c77dff"/>
+        <radialGradient id="petalL${size}" cx="50%" cy="80%">
+          <stop offset="0%" stop-color="#fff"/>
+          <stop offset="25%" stop-color="#f0e6ff"/>
+          <stop offset="60%" stop-color="#c77dff"/>
           <stop offset="100%" stop-color="#7b2cbf"/>
         </radialGradient>
-        <radialGradient id="centerP" cx="50%" cy="50%">
-          <stop offset="0%" stop-color="#fff"/>
-          <stop offset="100%" stop-color="#e0aaff"/>
+        <radialGradient id="petalLback${size}" cx="50%" cy="80%">
+          <stop offset="0%" stop-color="#e0aaff"/>
+          <stop offset="50%" stop-color="#9d4edd"/>
+          <stop offset="100%" stop-color="#5a189a"/>
         </radialGradient>
       </defs>
-      <path d="M50 ${h*0.4} Q48 ${h*0.7} 50 ${h-8}" stroke="url(#stemP)" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <path d="M50 ${h*0.55} Q35 ${h*0.5} 28 ${h*0.6} Q40 ${h*0.65} 50 ${h*0.6}" fill="#4a7c2e"/>
-      <path d="M50 ${h*0.7} Q65 ${h*0.65} 72 ${h*0.75} Q60 ${h*0.8} 50 ${h*0.75}" fill="#3d6b24"/>
-      <g class="bloom-head" style="filter:drop-shadow(0 0 18px rgba(199,125,255,.9));">
-        <ellipse cx="50" cy="${h*0.28}" rx="16" ry="20" fill="url(#petalP)" transform="rotate(0 50 ${h*0.28})"/>
-        <ellipse cx="50" cy="${h*0.28}" rx="16" ry="20" fill="url(#petalP)" transform="rotate(72 50 ${h*0.28})"/>
-        <ellipse cx="50" cy="${h*0.28}" rx="16" ry="20" fill="url(#petalP)" transform="rotate(144 50 ${h*0.28})"/>
-        <ellipse cx="50" cy="${h*0.28}" rx="16" ry="20" fill="url(#petalP)" transform="rotate(216 50 ${h*0.28})"/>
-        <ellipse cx="50" cy="${h*0.28}" rx="16" ry="20" fill="url(#petalP)" transform="rotate(288 50 ${h*0.28})"/>
-        <path d="M50 ${h*0.28} L38 ${h*0.15}" stroke="#5a189a" stroke-width="1.5" opacity=".6"/>
-        <path d="M50 ${h*0.28} L62 ${h*0.15}" stroke="#5a189a" stroke-width="1.5" opacity=".6"/>
-        <path d="M50 ${h*0.28} L30 ${h*0.3}" stroke="#5a189a" stroke-width="1.5" opacity=".6"/>
-        <path d="M50 ${h*0.28} L70 ${h*0.3}" stroke="#5a189a" stroke-width="1.5" opacity=".6"/>
-        <path d="M50 ${h*0.28} L42 ${h*0.42}" stroke="#5a189a" stroke-width="1.5" opacity=".6"/>
-        <circle cx="50" cy="${h*0.28}" r="7" fill="url(#centerP)"/>
-        <circle cx="50" cy="${h*0.28}" r="3" fill="#fff"/>
+      <!-- Tallo -->
+      <path d="M50 ${h*0.35} Q47 ${h*0.65} 50 ${h-10}" stroke="url(#stemL${size})" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <!-- Hojas alargadas del lirio -->
+      <path d="M50 ${h*0.5} Q32 ${h*0.55} 24 ${h*0.72} Q38 ${h*0.62} 50 ${h*0.55}" fill="#4a7c2e"/>
+      <path d="M50 ${h*0.65} Q68 ${h*0.7} 76 ${h*0.87} Q62 ${h*0.77} 50 ${h*0.7}" fill="#3d6b24"/>
+      <path d="M50 ${h*0.8} Q36 ${h*0.85} 30 ${h*0.97} Q42 ${h*0.9} 50 ${h*0.85}" fill="#4a7c2e"/>
+      <!-- Capullo lateral -->
+      <path d="M50 ${h*0.45} Q62 ${h*0.42} 66 ${h*0.46} Q60 ${h*0.5} 50 ${h*0.48}" fill="#9d4edd" opacity=".8"/>
+      <path d="M66 ${h*0.46} Q70 ${h*0.44} 68 ${h*0.48}" stroke="#7b2cbf" stroke-width="1.5" fill="none"/>
+
+      <!-- FLOR DEL LIRIO -->
+      <g class="bloom-head" style="filter:drop-shadow(0 0 20px rgba(199,125,255,.9));">
+        <!-- 3 pétalos traseros (más oscuros) -->
+        <path d="M50 ${cy} Q38 ${cy-22} 40 ${cy-38} Q50 ${cy-42} 60 ${cy-38} Q62 ${cy-22} 50 ${cy}" fill="url(#petalLback${size})" transform="rotate(-40 50 ${cy})"/>
+        <path d="M50 ${cy} Q38 ${cy-22} 40 ${cy-38} Q50 ${cy-42} 60 ${cy-38} Q62 ${cy-22} 50 ${cy}" fill="url(#petalLback${size})" transform="rotate(40 50 ${cy})"/>
+        <path d="M50 ${cy} Q38 ${cy-22} 40 ${cy-38} Q50 ${cy-42} 60 ${cy-38} Q62 ${cy-22} 50 ${cy}" fill="url(#petalLback${size})" transform="rotate(180 50 ${cy})"/>
+
+        <!-- 3 pétalos frontales (más claros, recurvados) -->
+        <path d="M50 ${cy} Q42 ${cy-20} 36 ${cy-36} Q34 ${cy-44} 42 ${cy-46} Q50 ${cy-42} 50 ${cy-36} Q50 ${cy-20} 50 ${cy}" fill="url(#petalL${size})" transform="rotate(-60 50 ${cy})"/>
+        <path d="M50 ${cy} Q42 ${cy-20} 36 ${cy-36} Q34 ${cy-44} 42 ${cy-46} Q50 ${cy-42} 50 ${cy-36} Q50 ${cy-20} 50 ${cy}" fill="url(#petalL${size})" transform="rotate(60 50 ${cy})"/>
+        <path d="M50 ${cy} Q42 ${cy-20} 36 ${cy-36} Q34 ${cy-44} 42 ${cy-46} Q50 ${cy-42} 50 ${cy-36} Q50 ${cy-20} 50 ${cy}" fill="url(#petalL${size})" transform="rotate(0 50 ${cy})"/>
+
+        <!-- Puntas recurvadas de los pétalos frontales -->
+        <path d="M50 ${cy-40} Q46 ${cy-46} 44 ${cy-42} Q48 ${cy-40} 50 ${cy-40}" fill="#f0e6ff" opacity=".9"/>
+        <path d="M50 ${cy-40} Q54 ${cy-46} 56 ${cy-42} Q52 ${cy-40} 50 ${cy-40}" fill="#f0e6ff" opacity=".9"/>
+
+        <!-- Vetas del lirio -->
+        <path d="M50 ${cy} L48 ${cy-30}" stroke="#7b2cbf" stroke-width="1" opacity=".5"/>
+        <path d="M50 ${cy} L52 ${cy-30}" stroke="#7b2cbf" stroke-width="1" opacity=".5"/>
+        <path d="M50 ${cy} L46 ${cy-28}" stroke="#9d4edd" stroke-width=".8" opacity=".4"/>
+        <path d="M50 ${cy} L54 ${cy-28}" stroke="#9d4edd" stroke-width=".8" opacity=".4"/>
+
+        <!-- Centro (garganta) -->
+        <ellipse cx="50" cy="${cy}" rx="6" ry="8" fill="#fff" opacity=".9"/>
+        <ellipse cx="50" cy="${cy}" rx="3" ry="5" fill="#f0e6ff"/>
+
+        <!-- ESTAMBRES (lo característico del lirio) -->
+        <path d="M50 ${cy} Q46 ${cy-18} 42 ${cy-26}" stroke="#e0aaff" stroke-width="1.5" fill="none"/>
+        <path d="M50 ${cy} Q54 ${cy-18} 58 ${cy-26}" stroke="#e0aaff" stroke-width="1.5" fill="none"/>
+        <path d="M50 ${cy} Q50 ${cy-20} 50 ${cy-30}" stroke="#e0aaff" stroke-width="1.5" fill="none"/>
+        <!-- Anteras (polen) -->
+        <ellipse cx="42" cy="${cy-27}" rx="2.5" ry="4" fill="#5a189a" transform="rotate(-20 42 ${cy-27})"/>
+        <ellipse cx="58" cy="${cy-27}" rx="2.5" ry="4" fill="#5a189a" transform="rotate(20 58 ${cy-27})"/>
+        <ellipse cx="50" cy="${cy-31}" rx="2" ry="4" fill="#5a189a"/>
+        <!-- Pistilo -->
+        <path d="M50 ${cy} Q50 ${cy-15} 50 ${cy-22}" stroke="#c77dff" stroke-width="1.2" fill="none"/>
+        <circle cx="50" cy="${cy-23}" r="2" fill="#ff6fb5"/>
       </g>
     </svg>`;
   }
@@ -301,24 +327,25 @@
   }
   crearHierba();
 
+  /* ===== Jardín: 2 rosas izq + 5 lirios centro + 2 rosas der ===== */
   const garden = document.getElementById('garden');
   const flores = [
-    {type:'rosa', l:4,  s:75,  d:0},
-    {type:'rosa', l:14, s:85,  d:.15},
-    {type:'pet',  l:26, s:70,  d:.3},
-    {type:'pet',  l:38, s:82,  d:.45},
-    {type:'pet',  l:50, s:90,  d:.6},
-    {type:'pet',  l:62, s:82,  d:.75},
-    {type:'pet',  l:74, s:70,  d:.9},
-    {type:'rosa', l:86, s:85,  d:1.05},
-    {type:'rosa', l:96, s:75,  d:1.2},
+    {type:'rosa',  l:4,  s:75,  d:0},
+    {type:'rosa',  l:14, s:85,  d:.15},
+    {type:'lirio', l:26, s:72,  d:.3},
+    {type:'lirio', l:38, s:84,  d:.45},
+    {type:'lirio', l:50, s:92,  d:.6},
+    {type:'lirio', l:62, s:84,  d:.75},
+    {type:'lirio', l:74, s:72,  d:.9},
+    {type:'rosa',  l:86, s:85,  d:1.05},
+    {type:'rosa',  l:96, s:75,  d:1.2},
   ];
   flores.forEach(f=>{
     const div=document.createElement('div');
     div.className='flower';
     div.style.left=f.l+'%';
     div.style.animationDelay=f.d+'s, '+(f.d+1.5)+'s';
-    div.innerHTML = f.type==='rosa' ? rosaMorada(f.s) : petuniaMorada(f.s);
+    div.innerHTML = f.type==='rosa' ? rosaMorada(f.s) : lirioMorado(f.s);
     garden.appendChild(div);
 
     const glow=document.createElement('div');
@@ -342,13 +369,11 @@
       burst.appendChild(sp);
       setTimeout(()=>sp.remove(),1600);
     }
-    // Scroll suave hacia el mensaje
     setTimeout(()=>{
       document.getElementById('final').scrollIntoView({behavior:'smooth', block:'start'});
     }, 300);
   }
 
-  // Ocultar indicador de scroll al hacer scroll
   const scrollHint = document.getElementById('scrollHint');
   window.addEventListener('scroll', ()=>{
     if(window.scrollY > 50) scrollHint.classList.add('hidden');
